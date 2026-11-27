@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+  Shiplog design tokens
+  ink      = พื้นหลังหลัก (navy เข้ม ไม่ใช่ดำ)
+  panel    = กล่องโค้ด/การ์ด
+  line     = เส้นขอบ
+  fog      = ตัวหนังสือรอง
+  chalk    = ตัวหนังสือหลัก
+  paper    = กระดาษ release note (ฝั่ง "คน")
+  marigold = สี accent สีเดียว (ปุ่มหลัก, version tag)
+*/
+@theme {
+  --color-ink: #131a2a;
+  --color-panel: #1b2438;
+  --color-line: #2c3750;
+  --color-fog: #9aa6bd;
+  --color-chalk: #e8ecf3;
+  --color-paper: #f4efe4;
+  --color-paper-ink: #2a2620;
+  --color-marigold: #f2b84b;
+
+  --font-display: var(--font-bricolage);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-padding-top: 5rem; /* กันหัวข้อโดน navbar บังตอนกดลิงก์ # */
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-chalk);
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-marigold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hero: commit ดับลงทีละบรรทัด ขณะที่ข้อความบนกระดาษค่อยๆ ปรากฏ */
+@keyframes commit-read {
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes note-write {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.commit-line {
+  animation: commit-read 0.6s ease forwards;
+  animation-delay: var(--d);
+}
+.note-line {
+  opacity: 0;
+  animation: note-write 0.7s ease forwards;
+  animation-delay: var(--d);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commit-line,
+  .note-line {
+    animation: none;
+    opacity: 1;
+  }
+}
