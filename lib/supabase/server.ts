@@ -18,8 +18,9 @@ function env() {
  * so Row Level Security decides what they can see and change.
  */
 export async function createClient() {
-  const { url, key } = env();
+  // Read cookies first: it marks the page as per-request, so builds don't need the env vars.
   const cookieStore = await cookies();
+  const { url, key } = env();
 
   return createServerClient(url, key, {
     cookies: {
