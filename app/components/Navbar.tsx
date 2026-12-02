@@ -27,7 +27,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-4 text-sm">
-          <a href="#" className="hidden text-fog hover:text-chalk sm:inline">
+          <a href="/login" className="hidden text-fog hover:text-chalk sm:inline">
             Sign in
           </a>
           <a
