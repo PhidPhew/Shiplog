@@ -30,8 +30,6 @@ grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 grant usage on schema public to anon, authenticated;
 
--- Supabase grants table access to these roles by default and relies on RLS.
-alter default privileges in schema public
-  grant select, insert, update, delete on tables to anon, authenticated;
-alter default privileges in schema public
-  grant usage, select on sequences to anon, authenticated;
+-- No default table grants here: this matches a Supabase project with
+-- "Grant API access to new tables automatically" turned off, so the tests
+-- prove the migration grants everything the app needs by itself.

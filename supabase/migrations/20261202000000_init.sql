@@ -195,6 +195,14 @@ alter table public.repos             enable row level security;
 alter table public.releases          enable row level security;
 alter table public.generation_log    enable row level security;
 
+-- Grant table access explicitly, so the app works whether or not the Supabase
+-- project grants API access to new tables automatically. RLS still decides which rows.
+grant select, update, delete on public.workspaces to authenticated;
+grant select, delete on public.workspace_members to authenticated;
+grant select, insert, delete on public.repos to authenticated;
+grant select, insert, update, delete on public.releases to authenticated;
+grant select, insert on public.generation_log to authenticated;
+
 -- The anonymous role reads nothing directly; public pages use public_changelog().
 revoke all on public.workspaces, public.workspace_members, public.repos,
   public.releases, public.generation_log from anon;

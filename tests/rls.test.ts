@@ -196,7 +196,7 @@ describe.skipIf(!url)("row level security", () => {
         as({ user: BOB }, (q) =>
           q("insert into public.workspace_members (workspace_id, user_id, role) values ($1, $2, 'owner')", [acmeId, BOB]),
         ),
-      ).rejects.toThrow(/row-level security/);
+      ).rejects.toThrow(/permission denied|row-level security/);
     });
 
     it("a plain member can edit releases but cannot delete the workspace", async () => {
@@ -229,7 +229,7 @@ describe.skipIf(!url)("row level security", () => {
           /row-level security/,
         );
         await q("rollback to savepoint s");
-        expect((await q("delete from public.generation_log")).rowCount).toBe(0);
+        await expect(q("delete from public.generation_log")).rejects.toThrow(/permission denied/);
       });
     });
 
